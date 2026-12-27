@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saleh El-Sayed Khattab | Piping Supervisor & Senior Piping Draftsman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,39 +12,31 @@
     :root {
       --bg-dark: #0b1120;
       --bg-card: #131c31;
-      --bg-card-hover: #192540;
-      --header-bg: rgba(11, 17, 32, 0.88);
+      --header-bg: rgba(11, 17, 32, 0.92);
       --accent: #f59e0b;
       --accent-blue: #3b82f6;
       --whatsapp: #25d366;
+      --danger: #ef4444;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.18);
       --grid-line: rgba(59, 130, 246, 0.05);
       --radius: 14px;
-      --transition: all 0.3s ease;
+      --transition: all 0.25s ease;
     }
 
     [data-theme="light"] {
       --bg-dark: #f1f5f9;
       --bg-card: #ffffff;
-      --bg-card-hover: #f8fafc;
-      --header-bg: rgba(255, 255, 255, 0.92);
+      --header-bg: rgba(255, 255, 255, 0.95);
       --text-main: #0f172a;
       --text-muted: #475569;
       --border: rgba(15, 23, 42, 0.12);
       --grid-line: rgba(37, 99, 235, 0.06);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -51,802 +44,201 @@
       color: var(--text-main);
       line-height: 1.65;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
       background-image:
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
       background-size: 40px 40px;
     }
 
-    html[dir="rtl"] body {
-      font-family: 'Cairo', sans-serif;
-    }
+    html[dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(92%, 1200px); margin: 0 auto; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: 90%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Header / Navbar */
     header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      background: var(--header-bg);
-      backdrop-filter: blur(12px);
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      background: var(--header-bg); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      transition: background 0.3s ease;
     }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 74px;
-      gap: 16px;
-    }
-
-    .logo {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      white-space: nowrap;
-    }
-
-    .logo span.badge {
-      background: var(--accent);
-      color: #0b1120;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: var(--transition);
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    nav { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 12px; padding: 8px 0; }
+    .logo { font-size: clamp(0.95rem, 1.5vw, 1.15rem); font-weight: 800; display: flex; align-items: center; gap: 8px; white-space: nowrap; cursor: pointer; }
+    .logo span.badge { background: var(--accent); color: #0b1120; padding: 3px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 800; }
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .icon-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: var(--transition);
-      font-family: inherit;
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main);
+      height: 36px; padding: 0 11px; border-radius: 9px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-family: inherit;
     }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .menu-toggle { display: none; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); height: 36px; padding: 0 11px; border-radius: 9px; cursor: pointer; }
 
-    .icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1.1rem;
-    }
-
-    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.93rem;
-      cursor: pointer;
-      transition: var(--transition);
-      border: 1px solid transparent;
-      font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; transition: var(--transition); border: 1px solid transparent; font-family: inherit;
     }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-primary { background: var(--accent); color: #0b1120; }
+    .btn-primary:hover { background: #fbbf24; transform: translateY(-2px); }
+    .btn-whatsapp { background: var(--whatsapp); color: #062b14; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text-main); }
+    .btn-outline:hover { border-color: var(--accent-blue); background: rgba(59, 130, 246, 0.1); }
 
-    .btn-sm {
-      padding: 8px 14px;
-      font-size: 0.84rem;
-    }
+    .hero { padding: 124px 0 72px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .hero-tag { display: inline-block; padding: 6px 14px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.35); color: var(--accent-blue); border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+    .hero h1 span { color: var(--accent); }
+    .hero h2 { font-size: clamp(1.05rem, 1.8vw, 1.25rem); font-weight: 600; color: var(--text-muted); margin-bottom: 14px; }
+    .hero p { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 24px; max-width: 590px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-visual { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; position: relative; }
+    .hero-visual img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
+    .hero-visual .overlay-badge { position: absolute; bottom: 20px; left: 20px; background: rgba(11, 17, 32, 0.9); color: #f8fafc; padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; }
+    html[dir="rtl"] .hero-visual .overlay-badge { left: auto; right: 20px; }
+    .hero-visual .overlay-badge strong { color: var(--accent); display: block; }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #0b1120;
-    }
+    section { padding: 68px 0; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 42px; }
+    .section-header .eyebrow { color: var(--accent); text-transform: uppercase; font-size: 0.78rem; font-weight: 700; letter-spacing: 1.4px; display: block; margin-bottom: 6px; }
+    .section-header h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 8px; }
+    .section-header p { color: var(--text-muted); font-size: 0.95rem; }
 
-    .btn-primary:hover {
-      background: #fbbf24;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.28);
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .stat-card, .capability-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .stat-card { text-align: center; }
+    .stat-card h3 { font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .stat-card p { color: var(--text-muted); font-size: 0.88rem; }
 
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: #062b14;
-    }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .capability-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(59, 130, 246, 0.14); color: var(--accent-blue); display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 12px; }
+    .capability-card h3 { font-size: 1.12rem; margin-bottom: 10px; }
+    .capability-card ul { list-style: none; color: var(--text-muted); font-size: 0.9rem; }
+    .capability-card ul li { padding: 4px 0; display: flex; gap: 8px; }
+    .capability-card ul li::before { content: "▸"; color: var(--accent); font-weight: bold; }
 
-    .btn-whatsapp:hover {
-      filter: brightness(1.06);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.28);
-    }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: var(--transition); }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .project-thumb { position: relative; aspect-ratio: 16 / 10; background: #0f172a; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .project-tag { position: absolute; top: 10px; left: 10px; background: rgba(11, 17, 32, 0.88); color: var(--accent); padding: 4px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+    html[dir="rtl"] .project-tag { left: auto; right: 10px; }
+    .project-count { position: absolute; bottom: 10px; right: 10px; background: rgba(11, 17, 32, 0.88); color: #f8fafc; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .project-info { padding: 18px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; gap: 12px; }
+    .project-info h3 { font-size: 1.06rem; margin-bottom: 4px; cursor: pointer; }
+    .project-info p { color: var(--text-muted); font-size: 0.88rem; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
 
-    .btn-outline {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--text-main);
-    }
+    .admin-archive { display: none; border-top: 2px dashed var(--accent); margin-top: 24px; }
+    .admin-archive.visible { display: block; }
+    .archive-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+    .archive-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .archive-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+    .archive-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; }
 
-    .btn-outline:hover {
-      border-color: var(--accent-blue);
-      background: rgba(59, 130, 246, 0.1);
-      transform: translateY(-2px);
-    }
+    .contact-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; }
+    .contact-list { display: flex; flex-direction: column; gap: 12px; }
+    .contact-item { background: var(--bg-dark); border: 1px solid var(--border); padding: 14px 16px; border-radius: 12px; display: flex; align-items: center; gap: 12px; }
+    .contact-item .icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(245, 158, 11, 0.14); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    .contact-item small { display: block; color: var(--text-muted); font-size: 0.76rem; }
 
-    /* Hero Section */
-    .hero {
-      padding: 135px 0 85px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-    }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; text-align: center; color: var(--text-muted); font-size: 0.86rem; }
+    .footer-inner { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .lock-link { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 4px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
+    .lock-link:hover { color: var(--accent); border-color: var(--accent); }
 
-    .hero-tag {
-      display: inline-block;
-      padding: 6px 14px;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: var(--accent-blue);
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 span {
-      color: var(--accent);
-    }
-
-    .hero h2 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 30px;
-      max-width: 580px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-visual {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-      position: relative;
-    }
-
-    .hero-visual img {
-      width: 100%;
-      height: 360px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-
-    .hero-visual .overlay-badge {
-      position: absolute;
-      bottom: 24px;
-      left: 24px;
-      right: 24px;
-      max-width: 280px;
-      background: rgba(11, 17, 32, 0.88);
-      color: #f8fafc;
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-    }
-
-    html[dir="rtl"] .hero-visual .overlay-badge {
-      left: auto;
-      right: 24px;
-    }
-
-    .hero-visual .overlay-badge strong {
-      color: var(--accent);
-      display: block;
-    }
-
-    /* Sections */
-    section {
-      padding: 80px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 48px;
-    }
-
-    .section-header .eyebrow {
-      color: var(--accent);
-      text-transform: uppercase;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 20px;
-      text-align: center;
-      transition: var(--transition);
-    }
-
-    .stat-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-    }
-
-    .stat-card h3 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .stat-card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    /* Capabilities */
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .capability-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      transition: var(--transition);
-    }
-
-    .capability-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--accent-blue);
-      transform: translateY(-4px);
-    }
-
-    .capability-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
-      background: rgba(59, 130, 246, 0.14);
-      color: var(--accent-blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 16px;
-    }
-
-    .capability-card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 12px;
-    }
-
-    .capability-card ul {
-      list-style: none;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .capability-card ul li {
-      padding: 5px 0;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .capability-card ul li::before {
-      content: "▸";
-      color: var(--accent);
-      font-weight: bold;
-    }
-
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-5px);
-      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.22);
-    }
-
-    .project-thumb {
-      position: relative;
-      height: 200px;
-      background: #0f172a;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .project-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .project-card:hover .project-thumb img {
-      transform: scale(1.06);
-    }
-
-    .project-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(11, 17, 32, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--accent);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
-    html[dir="rtl"] .project-tag {
-      left: auto;
-      right: 12px;
-    }
-
-    .project-info {
-      padding: 20px;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .project-info h3 {
-      font-size: 1.1rem;
-      margin-bottom: 6px;
-      cursor: pointer;
-    }
-
-    .project-info p {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .project-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .project-link {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-family: inherit;
-    }
-
-    /* Contact */
-    .contact-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 48px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .contact-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .contact-item {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      padding: 15px 18px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transition: var(--transition);
-    }
-
-    .contact-item:hover {
-      border-color: var(--accent);
-      transform: translateX(4px);
-    }
-
-    html[dir="rtl"] .contact-item:hover {
-      transform: translateX(-4px);
-    }
-
-    .contact-item .icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .contact-item small {
-      display: block;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-    }
-
-    .contact-item strong {
-      font-size: 0.95rem;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 26px 0;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    /* Floating WhatsApp Button */
     .floating-whatsapp {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 1500;
-      background: var(--whatsapp);
-      color: #062b14;
-      height: 58px;
-      padding: 0 20px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
-      transition: var(--transition);
-      animation: pulseWa 2.4s infinite;
+      position: fixed; bottom: 22px; right: 22px; z-index: 1500;
+      background: var(--whatsapp); color: #062b14; height: 54px; padding: 0 18px;
+      border-radius: 999px; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.92rem;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
     }
+    html[dir="rtl"] .floating-whatsapp { right: auto; left: 22px; }
 
-    html[dir="rtl"] .floating-whatsapp {
-      right: auto;
-      left: 24px;
-    }
+    .modal { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(4, 7, 15, 0.84); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+    .modal.active { display: flex; }
+    .modal-content { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; width: min(100%, 840px); max-height: 92vh; overflow-y: auto; position: relative; }
+    .modal-content.small { width: min(100%, 540px); }
+    .modal-content.wide { width: min(100%, 980px); }
 
-    .floating-whatsapp:hover {
-      transform: translateY(-4px) scale(1.03);
-      animation: none;
-    }
+    .modal-close { position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; background: rgba(11, 17, 32, 0.9); border: 1px solid rgba(255,255,255,0.2); color: #f8fafc; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; z-index: 20; }
+    html[dir="rtl"] .modal-close { float: left; margin: 12px 0 0 12px; }
 
-    @keyframes pulseWa {
-      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
-      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-    }
+    .gallery-stage { padding: 16px 22px 12px; background: var(--bg-dark); border-bottom: 1px solid var(--border); }
+    .main-photo-wrap { position: relative; display: flex; align-items: center; justify-content: center; min-height: 220px; max-height: 390px; border-radius: 12px; overflow: hidden; background: #070b14; }
+    .main-photo-wrap img { max-width: 100%; max-height: 390px; object-fit: contain; cursor: zoom-in; }
+    .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); background: rgba(11, 17, 32, 0.8); color: #fff; font-size: 1.15rem; cursor: pointer; }
+    .nav-arrow.prev { left: 10px; }
+    .nav-arrow.next { right: 10px; }
+    .thumbs-row { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; justify-content: center; }
+    .thumb-btn { width: 66px; height: 46px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; background: #070b14; }
+    .thumb-btn.active { border-color: var(--accent); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Modals */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      background: rgba(5, 8, 18, 0.82);
-      backdrop-filter: blur(8px);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+    .all-photos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 18px 22px 26px; }
+    .all-photos-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; }
 
-    .modal.active {
-      display: flex;
-    }
+    .modal-body { padding: 20px 24px 26px; }
+    .modal-body .software-badge { color: var(--accent); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; display: block; margin-bottom: 6px; }
+    .modal-body h3 { font-size: 1.32rem; margin-bottom: 8px; }
+    .modal-body p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px; }
 
-    .modal-content {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      max-width: 780px;
-      width: 100%;
-      overflow: hidden;
-      position: relative;
-      animation: fadeUp 0.25s ease;
-    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--bg-dark); border: 1px solid var(--border); color: var(--text-main); padding: 10px 12px; border-radius: 10px; font-family: inherit; font-size: 0.9rem; }
+    .status-msg { font-size: 0.85rem; color: var(--whatsapp); margin-top: 8px; min-height: 20px; }
 
-    .modal-content.small {
-      max-width: 520px;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: rgba(11, 17, 32, 0.85);
-      border: 1px solid var(--border);
-      color: #f8fafc;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-      z-index: 10;
-    }
-
-    html[dir="rtl"] .modal-close {
-      right: auto;
-      left: 14px;
-    }
-
-    .modal-close:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .modal-img {
-      width: 100%;
-      max-height: 400px;
-      object-fit: contain;
-      background: #070b14;
-    }
-
-    .modal-body {
-      padding: 24px 28px;
-    }
-
-    .modal-body .software-badge {
-      display: inline-block;
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    .modal-body h3 {
-      font-size: 1.4rem;
-      margin-bottom: 10px;
-    }
-
-    .modal-body p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 18px;
-    }
-
-    /* Order Form */
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-      transition: var(--transition);
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent);
-    }
-
-    /* Responsive */
     @media (max-width: 992px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 118px;
-      }
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .cards-3,
-      .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .contact-box {
-        grid-template-columns: 1fr;
-        padding: 34px 24px;
-      }
-      .nav-buy-btn {
-        display: none;
-      }
+      .hero { grid-template-columns: 1fr; padding-top: 112px; }
+      .stats-grid, .cards-3, .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-box { grid-template-columns: 1fr; padding: 26px 20px; }
+      .nav-buy-btn { display: none; }
     }
-
-    @media (max-width: 720px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 74px;
-        left: 0;
-        width: 100%;
-        background: var(--bg-card);
-        flex-direction: column;
-        padding: 20px 5%;
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-links.open {
-        display: flex;
-      }
-      .menu-toggle {
-        display: block;
-      }
-      .stats-grid,
-      .cards-3,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-      .floating-whatsapp span {
-        display: none;
-      }
-      .floating-whatsapp {
-        width: 56px;
-        height: 56px;
-        padding: 0;
-        justify-content: center;
-      }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-card); flex-direction: column; padding: 16px 5%; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .stats-grid, .cards-3, .projects-grid { grid-template-columns: 1fr; }
+      .floating-whatsapp span { display: none; }
+      .floating-whatsapp { width: 54px; height: 54px; padding: 0; justify-content: center; }
     }
+    .project-thumb { background:#fff; }
+    .project-thumb img, .all-photos-grid img, .archive-photos img, .thumb-btn img, .hero-visual img { object-fit:contain; background:#fff; }
+    .project-actions .all-btn { flex:1 0 100%; order:-1; border-color:var(--accent); }
+    .thumbs-row { justify-content:safe center; }
+    .projects-grid { display:flex; flex-wrap:wrap; justify-content:center; }
+    .project-card { width:calc((100% - 40px) / 3); min-width:0; }
+    @media (max-width:992px) { .project-card { width:calc((100% - 20px) / 2); } }
+    @media (max-width:768px) { .project-card { width:100%; } }
+    @media (max-width:480px) {
+      .logo .badge { display:none; }
+      .modal { padding:6px; }
+      .gallery-stage, .modal-body { padding-left:12px; padding-right:12px; }
+      .all-photos-grid { grid-template-columns:repeat(2,1fr); gap:8px; padding:12px; }
+      .form-group input, .form-group select, .form-group textarea { font-size:16px; }
+    }
+    .form-preview { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+    .form-preview div { position:relative; }
+    .form-preview img { width:80px; height:60px; object-fit:contain; background:#fff; border-radius:8px; cursor:pointer; }
+    .form-preview div:first-child img { outline:2px solid var(--accent); }
+    .form-preview button { position:absolute; top:2px; right:2px; width:22px; height:22px; border:0; border-radius:50%; background:var(--danger); color:#fff; cursor:pointer; }
+    #addLinksBtn { margin-top:6px; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="container">
       <nav>
-        <a href="#home" class="logo">
+        <div class="logo" id="brandLogo" title="Ctrl+Shift+A">
           <span class="badge">25+ YRS</span>
           <span data-i18n="brandName">SALEH KHATTAB</span>
-        </a>
+        </div>
 
         <ul class="nav-links" id="navLinks">
           <li><a href="#about" data-i18n="navAbout">About</a></li>
@@ -856,37 +248,31 @@
         </ul>
 
         <div class="nav-controls">
-          <button class="icon-btn" id="langToggle" aria-label="Switch Language">AR</button>
-          <button class="icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Mode">☀️</button>
+          <button class="icon-btn" id="langToggle">AR</button>
+          <button class="icon-btn" id="themeToggle">☀️</button>
           <button class="btn btn-primary btn-sm nav-buy-btn" onclick="openOrderModal()" data-i18n="buyProjectBtn">Order Project</button>
-          <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
         </div>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <main>
     <section id="home" class="container hero">
       <div>
         <span class="hero-tag">AutoCAD • Plant 3D • ReCap Pro • Navisworks</span>
         <h1 data-i18n-html="heroTitle">SALEH EL-SAYED <span>KHATTAB</span></h1>
         <h2 data-i18n="heroSubtitle">Piping Supervisor & Senior Piping Draftsman</h2>
-        <p data-i18n="heroDesc">
-          Over 25 years of hands-on industrial piping field experience across power plants,
-          refineries, fertilizer complexes, steel plants, and battery manufacturing facilities—bridging
-          real-world construction with intelligent 3D modeling and Point Cloud coordination.
-        </p>
+        <p data-i18n="heroDesc">Over 25 years of hands-on industrial piping field experience across power plants, refineries, fertilizer complexes, steel plants, and battery facilities.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="openOrderModal()" data-i18n="buyProjectBtn">Order Project</button>
           <a href="#projects" class="btn btn-outline" data-i18n="viewProjectsBtn">View Projects</a>
-          <a href="https://wa.me/201225818608" target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="whatsappBtn">WhatsApp</a>
+          <a id="heroWaLink" href="https://wa.me/201225818608" target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="whatsappBtn">WhatsApp</a>
         </div>
       </div>
 
       <div class="hero-visual">
-        <!-- استبدل الرابط بصورة الغلاف من ملف الـ PDF -->
-        <img src="https://placehold.co/700x500/131c31/f59e0b?text=Real+Site+vs+3D+Model" alt="Industrial Piping Real Site vs 3D Model" />
+        <img src="images/mru-1.jpg" alt="Industrial Piping" />
         <div class="overlay-badge">
           <strong data-i18n="heroBadgeTitle">Field to Digital Twin</strong>
           <span data-i18n="heroBadgeSub">As-Built & Scan-Based 3D Modeling</span>
@@ -894,547 +280,683 @@
       </div>
     </section>
 
-    <!-- About & Stats -->
     <section id="about" class="container">
       <div class="section-header">
         <span class="eyebrow" data-i18n="aboutEyebrow">Professional Profile</span>
         <h2 data-i18n="aboutTitle">Experience Built on Industrial Precision</h2>
-        <p data-i18n="aboutDesc">
-          Combining deep site supervision knowledge with advanced CAD and Plant 3D workflows to deliver
-          clash-free piping layouts, accurate isometric drawings, and reliable MTO/BOQ documentation.
-        </p>
+        <p data-i18n="aboutDesc">Combining deep site supervision knowledge with advanced CAD and Plant 3D workflows.</p>
       </div>
-
       <div class="stats-grid">
-        <div class="stat-card">
-          <h3>25+ <span data-i18n="statYearsUnit">Years</span></h3>
-          <p data-i18n="stat1">Industrial Piping Field Experience</p>
-        </div>
-        <div class="stat-card">
-          <h3>AutoCAD</h3>
-          <p data-i18n="stat2">2D / 3D Drafting & Shop Drawings</p>
-        </div>
-        <div class="stat-card">
-          <h3>Plant 3D</h3>
-          <p data-i18n="stat3">Intelligent Piping & Equipment Modeling</p>
-        </div>
-        <div class="stat-card">
-          <h3>ReCap / Navis</h3>
-          <p data-i18n="stat4">Point Cloud Review & Clash Detection</p>
-        </div>
+        <div class="stat-card"><h3>25+ <span data-i18n="statYearsUnit">Years</span></h3><p data-i18n="stat1">Industrial Piping Field Experience</p></div>
+        <div class="stat-card"><h3>AutoCAD</h3><p data-i18n="stat2">2D / 3D Drafting & Shop Drawings</p></div>
+        <div class="stat-card"><h3>Plant 3D</h3><p data-i18n="stat3">Intelligent Piping & Equipment Modeling</p></div>
+        <div class="stat-card"><h3>ReCap / Navis</h3><p data-i18n="stat4">Point Cloud Review & Clash Detection</p></div>
       </div>
     </section>
 
-    <!-- Core Capabilities -->
     <section id="capabilities" class="container">
       <div class="section-header">
         <span class="eyebrow" data-i18n="capEyebrow">Core Capabilities</span>
         <h2 data-i18n="capTitle">Technical Skills & Engineering Deliverables</h2>
-        <p data-i18n="capDesc">End-to-end piping drafting, 3D coordination, and fabrication-ready documentation.</p>
+        <p data-i18n="capDesc">End-to-end piping drafting and 3D coordination.</p>
       </div>
-
       <div class="cards-3">
-        <div class="capability-card">
-          <div class="capability-icon">01</div>
-          <h3 data-i18n="cap1Title">Piping Drafting</h3>
-          <ul>
-            <li data-i18n="cap1Item1">P&ID to Isometric Drawings</li>
-            <li data-i18n="cap1Item2">Layout to Isometric Conversion</li>
-            <li data-i18n="cap1Item3">Spool & Shop Drawings</li>
-            <li data-i18n="cap1Item4">As-Built Site Drawings</li>
-            <li data-i18n="cap1Item5">MTO & BOQ Extraction</li>
-          </ul>
-        </div>
-
-        <div class="capability-card">
-          <div class="capability-icon">02</div>
-          <h3 data-i18n="cap2Title">Point Cloud & Coordination</h3>
-          <ul>
-            <li data-i18n="cap2Item1">Point Cloud Review & Measurements</li>
-            <li data-i18n="cap2Item2">Scan-Based 3D Piping Modeling</li>
-            <li data-i18n="cap2Item3">Navisworks Clash Detection</li>
-            <li data-i18n="cap2Item4">Existing Site Tie-In Verification</li>
-          </ul>
-        </div>
-
-        <div class="capability-card">
-          <div class="capability-icon">03</div>
-          <h3 data-i18n="cap3Title">CAD & Plant 3D</h3>
-          <ul>
-            <li data-i18n="cap3Item1">AutoCAD 2D & 3D Modeling</li>
-            <li data-i18n="cap3Item2">Intelligent Piping & Equipment Modeling</li>
-            <li data-i18n="cap3Item3">Automated Isometric Extraction</li>
-            <li data-i18n="cap3Item4">BOM & Engineering Reports</li>
-          </ul>
-        </div>
+        <div class="capability-card"><div class="capability-icon">01</div><h3 data-i18n="cap1Title">Piping Drafting</h3><ul><li data-i18n="cap1Item1">P&ID to Isometric Drawings</li><li data-i18n="cap1Item2">Layout to Isometric Conversion</li><li data-i18n="cap1Item3">Spool & Shop Drawings</li><li data-i18n="cap1Item4">As-Built Site Drawings</li><li data-i18n="cap1Item5">MTO & BOQ Extraction</li></ul></div>
+        <div class="capability-card"><div class="capability-icon">02</div><h3 data-i18n="cap2Title">Point Cloud & Coordination</h3><ul><li data-i18n="cap2Item1">Point Cloud Review & Measurements</li><li data-i18n="cap2Item2">Scan-Based 3D Piping Modeling</li><li data-i18n="cap2Item3">Navisworks Clash Detection</li><li data-i18n="cap2Item4">Existing Site Tie-In Verification</li></ul></div>
+        <div class="capability-card"><div class="capability-icon">03</div><h3 data-i18n="cap3Title">CAD & Plant 3D</h3><ul><li data-i18n="cap3Item1">AutoCAD 2D & 3D Modeling</li><li data-i18n="cap3Item2">Intelligent Piping & Equipment Modeling</li><li data-i18n="cap3Item3">Automated Isometric Extraction</li><li data-i18n="cap3Item4">BOM & Engineering Reports</li></ul></div>
       </div>
     </section>
 
-    <!-- Selected Projects -->
     <section id="projects" class="container">
       <div class="section-header">
         <span class="eyebrow" data-i18n="projEyebrow">Selected Projects</span>
         <h2 data-i18n="projTitle">Industrial Piping Portfolio</h2>
-        <p data-i18n="projDesc">Inspect full engineering details or request a similar project directly.</p>
+        <p data-i18n="projDesc">Centered project preview with a button to open all project photos.</p>
       </div>
-
       <div class="projects-grid" id="projectsGrid"></div>
     </section>
 
-    <!-- Contact Section -->
+    <section id="adminArchiveSection" class="container admin-archive">
+      <div class="section-header">
+        <span class="eyebrow">Admin Full Archive</span>
+        <h2>All Projects, Details & Complete Photos</h2>
+        <p>Visible only after signing in as Admin.</p>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:24px;">
+        <button class="btn btn-primary btn-sm" onclick="openAdminModal()">Add / Edit Settings</button>
+        <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Logout Admin</button>
+      </div>
+      <div id="adminArchiveList"></div>
+    </section>
+
     <section id="contact" class="container">
       <div class="contact-box">
         <div>
-          <span class="eyebrow" style="color: var(--accent); font-weight: 700; font-size: 0.8rem; letter-spacing: 1.4px; text-transform: uppercase;" data-i18n="contactEyebrow">Get In Touch</span>
-          <h2 style="font-size: 1.95rem; margin: 10px 0 14px;" data-i18n="contactTitle">Let's Discuss Your Next Piping Project</h2>
-          <p style="color: var(--text-muted); margin-bottom: 24px;" data-i18n="contactDesc">
-            Available for industrial piping supervision, Plant 3D modeling, Point Cloud conversion,
-            isometric drafting, and freelance engineering deliverables.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <span class="eyebrow" style="color: var(--accent); font-weight: 700; font-size: 0.78rem; letter-spacing: 1.4px; text-transform: uppercase;" data-i18n="contactEyebrow">Get In Touch</span>
+          <h2 style="font-size: 1.85rem; margin: 10px 0 12px;" data-i18n="contactTitle">Let's Discuss Your Next Piping Project</h2>
+          <p style="color: var(--text-muted); margin-bottom: 20px;" data-i18n="contactDesc">Available for supervision, Plant 3D modeling, Point Cloud conversion, and freelance engineering.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <button class="btn btn-primary" onclick="openOrderModal()" data-i18n="buyProjectBtn">Order Project</button>
-            <a href="https://wa.me/201225818608" target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="whatsappBtn">WhatsApp</a>
+            <a id="contactWaLink" href="https://wa.me/201225818608" target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="whatsappBtn">WhatsApp</a>
           </div>
         </div>
-
         <div class="contact-list">
-          <a href="tel:+201225818608" class="contact-item">
-            <div class="icon">📞</div>
-            <div>
-              <small data-i18n="contactPhoneLabel">Phone / WhatsApp</small>
-              <strong dir="ltr">+20 122 581 8608</strong>
-            </div>
-          </a>
-
-          <a href="mailto:oribahsteel@gmail.com" class="contact-item">
-            <div class="icon">✉</div>
-            <div>
-              <small data-i18n="contactEmailLabel">Email Address</small>
-              <strong>oribahsteel@gmail.com</strong>
-            </div>
-          </a>
-
-          <a href="https://www.linkedin.com/in/saleh-el-sayed-khattab-7319453b5" target="_blank" rel="noopener" class="contact-item">
-            <div class="icon">in</div>
-            <div>
-              <small data-i18n="contactLinkedinLabel">LinkedIn Profile</small>
-              <strong>Saleh El-Sayed Khattab</strong>
-            </div>
-          </a>
+          <a id="phoneLink" href="tel:+201225818608" class="contact-item"><div class="icon">📞</div><div><small data-i18n="contactPhoneLabel">Phone / WhatsApp</small><strong id="displayPhone" dir="ltr">+20 122 581 8608</strong></div></a>
+          <a id="emailLink" href="mailto:oribahsteel@gmail.com" class="contact-item"><div class="icon">✉</div><div><small data-i18n="contactEmailLabel">Email Address</small><strong id="displayEmail">oribahsteel@gmail.com</strong></div></a>
+          <a href="https://www.linkedin.com/in/saleh-el-sayed-khattab-7319453b5" target="_blank" rel="noopener" class="contact-item"><div class="icon">in</div><div><small data-i18n="contactLinkedinLabel">LinkedIn Profile</small><strong>Saleh El-Sayed Khattab</strong></div></a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
-    <div class="container">
-      © <span id="year"></span> <span data-i18n="footerText">Saleh El-Sayed Khattab — Piping Supervisor & Senior Piping Draftsman. All rights reserved.</span>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> <span data-i18n="footerText">Saleh El-Sayed Khattab — All rights reserved.</span></span>
+      <button type="button" class="lock-link" onclick="openAdminModal()" aria-label="Admin">🔒</button>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/201225818608" target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Chat on WhatsApp">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.95 11.95 0 0 0 5.85 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.41zM12.07 21.84a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.97.98-3.59-.24-.37a9.91 9.91 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c-.01 5.47-4.45 9.87-9.94 9.87zm5.43-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
-    </svg>
+  <a id="floatWaLink" href="https://wa.me/201225818608" target="_blank" rel="noopener" class="floating-whatsapp" aria-label="WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.95 11.95 0 0 0 5.85 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.41z"/></svg>
     <span data-i18n="floatWaText">WhatsApp</span>
   </a>
 
-  <!-- Project Lightbox Modal -->
   <div class="modal" id="projectModal">
     <div class="modal-content">
-      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
-      <img src="" alt="" class="modal-img" id="modalImg" />
+      <button class="modal-close" onclick="closeModals()">×</button>
+      <div class="gallery-stage">
+        <div class="main-photo-wrap">
+          <button class="nav-arrow prev" onclick="stepPhoto(-1)">‹</button>
+          <img id="modalMainImg" src="" alt="" onclick="openAllPhotosModal(activeProjectId)" />
+          <button class="nav-arrow next" onclick="stepPhoto(1)">›</button>
+        </div>
+        <div class="thumbs-row" id="modalThumbs"></div>
+      </div>
       <div class="modal-body">
         <span class="software-badge" id="modalSoftware"></span>
         <h3 id="modalTitle"></h3>
         <p id="modalDesc"></p>
-        <button class="btn btn-primary" id="modalOrderBtn" data-i18n="buyProjectBtn">Order Similar Project</button>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-outline" id="viewAllPhotosBtn" data-i18n="viewAllPhotosBtn">Show All Project Photos</button>
+          <button class="btn btn-primary" id="modalOrderBtn" data-i18n="buyProjectBtn">Order Project</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Order Project Modal -->
+  <div class="modal" id="allPhotosModal">
+    <div class="modal-content wide">
+      <button class="modal-close" onclick="closeAllPhotosModal()">×</button>
+      <div class="modal-body" style="padding-bottom:6px;"><span class="software-badge" data-i18n="galleryEyebrow">Complete Project Gallery</span><h3 id="allPhotosTitle"></h3></div>
+      <div class="all-photos-grid" id="allPhotosGrid"></div>
+    </div>
+  </div>
+
   <div class="modal" id="orderModal">
     <div class="modal-content small">
-      <button class="modal-close" id="orderModalClose" aria-label="Close modal">×</button>
+      <button class="modal-close" onclick="closeModals()">×</button>
       <div class="modal-body">
         <span class="software-badge" data-i18n="orderEyebrow">Request Engineering Service</span>
         <h3 data-i18n="orderTitle">Order a Project</h3>
-        <p data-i18n="orderSub">Fill in your details and send your project request directly via WhatsApp.</p>
-
         <form id="orderForm">
-          <div class="form-group">
-            <label for="clientName" data-i18n="labelName">Your Name / Company</label>
-            <input type="text" id="clientName" required placeholder="e.g. Eng. Ahmed / PetroCo" />
-          </div>
+          <div class="form-group"><label data-i18n="labelName">Your Name / Company</label><input type="text" id="clientName" required /></div>
+          <div class="form-group"><label data-i18n="labelService">Service / Project</label><select id="serviceType"><option value="AutoCAD Plant 3D Modeling">AutoCAD Plant 3D Modeling</option><option value="Point Cloud to 3D Model">Point Cloud to 3D Model</option><option value="Isometric & Spool Drawings">Isometric & Spool Drawings</option><option value="Clash Detection (Navisworks)">Clash Detection (Navisworks)</option><option value="Piping Field Supervision">Piping Field Supervision</option></select></div>
+          <div class="form-group"><label data-i18n="labelDetails">Project Details</label><textarea id="projectDetails" rows="3" required></textarea></div>
+          <button type="submit" class="btn btn-whatsapp" style="width:100%;" data-i18n="sendOrderBtn">Send Request via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
 
-          <div class="form-group">
-            <label for="serviceType" data-i18n="labelService">Required Service / Project</label>
-            <select id="serviceType">
-              <option value="AutoCAD Plant 3D Modeling">AutoCAD Plant 3D Modeling</option>
-              <option value="Point Cloud to 3D Model">Point Cloud to 3D Model (ReCap Pro)</option>
-              <option value="Isometric & Spool Drawings">Isometric & Spool Drawings</option>
-              <option value="Clash Detection (Navisworks)">Clash Detection (Navisworks)</option>
-              <option value="As-Built & MTO/BOQ">As-Built Drawings & MTO/BOQ</option>
-              <option value="Piping Field Supervision">Piping Field Supervision</option>
-            </select>
-          </div>
+  <div class="modal" id="adminModal">
+    <div class="modal-content small">
+      <button class="modal-close" onclick="closeModals()">×</button>
+      <div class="modal-body" id="adminLoginView">
+        <span class="software-badge">Admin Access</span>
+        <h3>Sign In</h3>
+        <form id="adminLoginForm">
+          <div class="form-group"><label>Email</label><input type="email" id="adminEmailInput" required autocomplete="username" /></div>
+          <div class="form-group"><label>Password</label><input type="password" id="adminPassInput" required autocomplete="current-password" /></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+          <div class="status-msg" id="adminLoginMsg"></div>
+        </form>
+      </div>
 
-          <div class="form-group">
-            <label for="projectDetails" data-i18n="labelDetails">Project Details</label>
-            <textarea id="projectDetails" rows="3" required placeholder="Brief description of scope, drawings, or timeline..."></textarea>
+      <div class="modal-body" id="adminPanelView" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+          <h3>Add Project & Settings</h3>
+          <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Logout</button>
+        </div>
+        <form id="addProjectForm">
+          <div class="form-group"><label>Project Title (EN)</label><input type="text" id="newTitleEn" required /></div>
+          <div class="form-group"><label>Project Title (AR)</label><input type="text" id="newTitleAr" required /></div>
+          <div class="form-group"><label>Software</label><input type="text" id="newSoftware" value="AutoCAD Plant 3D" required /></div>
+          <div class="form-group"><label>Image link (from the internet)</label><textarea id="newImages" rows="2" placeholder="https://... (one link per line)"></textarea>
+            <button type="button" class="btn btn-outline btn-sm" id="addLinksBtn">Add link</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('fileInput').click()">📁 Upload from device</button>
+            <input type="file" id="fileInput" accept="image/*" multiple hidden /></div>
+          <div id="formPreview" class="form-preview"></div>
+          <div class="status-msg" id="imgMsg"></div>
+          <div class="form-group"><label>Description (EN)</label><textarea id="newDesc" rows="2" required></textarea></div>
+          <div class="form-group"><label>Description (AR)</label><textarea id="newDescAr" rows="2"></textarea></div>
+          <button type="submit" class="btn btn-primary btn-sm" id="saveProjectBtn">Add Project</button>
+          <button type="button" class="btn btn-outline btn-sm" id="cancelEditBtn" hidden onclick="resetProjectForm()">Cancel edit</button>
+        </form>
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+        <form id="settingsForm">
+          <div class="form-group"><label>WhatsApp Number</label><input type="text" id="cfgWhatsapp" required /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="cfgEmail" required /></div>
+          <div class="form-group"><label>New Password</label><input type="password" id="cfgPass" placeholder="Optional" /></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-outline btn-sm">Save</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="resetDefaultData()">Reset</button>
           </div>
-
-          <button type="submit" class="btn btn-whatsapp" style="width: 100%;" data-i18n="sendOrderBtn">Send Request via WhatsApp</button>
+          <div class="status-msg" id="adminSaveMsg"></div>
         </form>
       </div>
     </div>
   </div>
 
   <script>
-    const translations = {
-      en: {
-        brandName: 'SALEH KHATTAB',
-        navAbout: 'About',
-        navCapabilities: 'Capabilities',
-        navProjects: 'Projects',
-        navContact: 'Contact',
-        buyProjectBtn: 'Order Project',
-        viewProjectsBtn: 'View Projects',
-        whatsappBtn: 'WhatsApp',
-        floatWaText: 'WhatsApp',
-        heroTitle: 'SALEH EL-SAYED <span>KHATTAB</span>',
-        heroSubtitle: 'Piping Supervisor & Senior Piping Draftsman',
-        heroDesc: 'Over 25 years of hands-on industrial piping field experience across power plants, refineries, fertilizer complexes, steel plants, and battery manufacturing facilities—bridging real-world construction with intelligent 3D modeling and Point Cloud coordination.',
-        heroBadgeTitle: 'Field to Digital Twin',
-        heroBadgeSub: 'As-Built & Scan-Based 3D Modeling',
-        aboutEyebrow: 'Professional Profile',
-        aboutTitle: 'Experience Built on Industrial Precision',
-        aboutDesc: 'Combining deep site supervision knowledge with advanced CAD and Plant 3D workflows to deliver clash-free piping layouts, accurate isometric drawings, and reliable MTO/BOQ documentation.',
-        statYearsUnit: 'Years',
-        stat1: 'Industrial Piping Field Experience',
-        stat2: '2D / 3D Drafting & Shop Drawings',
-        stat3: 'Intelligent Piping & Equipment Modeling',
-        stat4: 'Point Cloud Review & Clash Detection',
-        capEyebrow: 'Core Capabilities',
-        capTitle: 'Technical Skills & Engineering Deliverables',
-        capDesc: 'End-to-end piping drafting, 3D coordination, and fabrication-ready documentation.',
-        cap1Title: 'Piping Drafting',
-        cap1Item1: 'P&ID to Isometric Drawings',
-        cap1Item2: 'Layout to Isometric Conversion',
-        cap1Item3: 'Spool & Shop Drawings',
-        cap1Item4: 'As-Built Site Drawings',
-        cap1Item5: 'MTO & BOQ Extraction',
-        cap2Title: 'Point Cloud & Coordination',
-        cap2Item1: 'Point Cloud Review & Measurements',
-        cap2Item2: 'Scan-Based 3D Piping Modeling',
-        cap2Item3: 'Navisworks Clash Detection',
-        cap2Item4: 'Existing Site Tie-In Verification',
-        cap3Title: 'CAD & Plant 3D',
-        cap3Item1: 'AutoCAD 2D & 3D Modeling',
-        cap3Item2: 'Intelligent Piping & Equipment Modeling',
-        cap3Item3: 'Automated Isometric Extraction',
-        cap3Item4: 'BOM & Engineering Reports',
-        projEyebrow: 'Selected Projects',
-        projTitle: 'Industrial Piping Portfolio',
-        projDesc: 'Inspect full engineering details or request a similar project directly.',
-        viewDetails: 'Details →',
-        orderSimilar: 'Order Similar',
-        contactEyebrow: 'Get In Touch',
-        contactTitle: "Let's Discuss Your Next Piping Project",
-        contactDesc: 'Available for industrial piping supervision, Plant 3D modeling, Point Cloud conversion, isometric drafting, and freelance engineering deliverables.',
-        contactPhoneLabel: 'Phone / WhatsApp',
-        contactEmailLabel: 'Email Address',
-        contactLinkedinLabel: 'LinkedIn Profile',
-        footerText: 'Saleh El-Sayed Khattab — Piping Supervisor & Senior Piping Draftsman. All rights reserved.',
-        orderEyebrow: 'Request Engineering Service',
-        orderTitle: 'Order a Project',
-        orderSub: 'Fill in your details and send your project request directly via WhatsApp.',
-        labelName: 'Your Name / Company',
-        labelService: 'Required Service / Project',
-        labelDetails: 'Project Details',
-        sendOrderBtn: 'Send Request via WhatsApp'
-      },
-      ar: {
-        brandName: 'صالح خطاب',
-        navAbout: 'نبذة عني',
-        navCapabilities: 'المهارات',
-        navProjects: 'المشاريع',
-        navContact: 'التواصل',
-        buyProjectBtn: 'اطلب مشروع',
-        viewProjectsBtn: 'استعرض المشاريع',
-        whatsappBtn: 'واتساب',
-        floatWaText: 'واتساب',
-        heroTitle: 'صالح السيد <span>خطاب</span>',
-        heroSubtitle: 'مشرف أعمال مواسير ورسام هندسي أول (Piping)',
-        heroDesc: 'خبرة عملية تزيد عن 25 عاماً في أعمال المواسير الصناعية داخل محطات الكهرباء، مصافي البترول، مصانع الأسمدة، الحديد والصلب، ومصانع البطاريات — مع دمج الخبرة الميدانية بالننمذجة ثلاثية الأبعاد (Plant 3D) وتقنية Point Cloud.',
-        heroBadgeTitle: 'من الواقع إلى الموديل الرقمي',
-        heroBadgeSub: 'رسومات As-Built ونمذجة 3D من المسح الليزري',
-        aboutEyebrow: 'الملف المهني',
-        aboutTitle: 'خبرة مبنية على الدقة الهندسية الصناعية',
-        aboutDesc: 'الجمع بين الإشراف الميداني العميق وأحدث برامج AutoCAD وPlant 3D لتقديم مخططات مواسير خالية من التعارضات، ورسومات Isometric دقيقة، وجداول كميات MTO/BOQ موثوقة.',
-        statYearsUnit: 'سنة',
-        stat1: 'خبرة ميدانية في المواسير الصناعية',
-        stat2: 'رسم هندسي 2D / 3D ورسومات تنفيذية',
-        stat3: 'نمذجة ذكية للمواسير والمعدات',
-        stat4: 'مراجعة Point Cloud وكشف التعارضات',
-        capEyebrow: 'المهارات الأساسية',
-        capTitle: 'القدرات الفنية والمخرجات الهندسية',
-        capDesc: 'خدمات متكاملة من الرسم الهندسي والتنسيق ثلاثي الأبعاد حتى لوحات التصنيع والتركيب.',
-        cap1Title: 'رسومات المواسير (Piping Drafting)',
-        cap1Item1: 'تحويل P&ID إلى رسومات Isometric',
-        cap1Item2: 'تحويل Layout إلى Isometric',
-        cap1Item3: 'رسومات Spool و Shop Drawings',
-        cap1Item4: 'رسومات As-Built مطابقة للواقع',
-        cap1Item5: 'حصر الكميات MTO و BOQ',
-        cap2Title: 'Point Cloud والتنسيق الهندسي',
-        cap2Item1: 'مراجعة وقياس بيانات Point Cloud',
-        cap2Item2: 'نمذجة 3D مبنية على المسح الليزري',
-        cap2Item3: 'كشف التعارضات عبر Navisworks',
-        cap2Item4: 'التحقق من نقاط الربط القائمة (Tie-Ins)',
-        cap3Title: 'برامج CAD و Plant 3D',
-        cap3Item1: 'نمذجة ورسم AutoCAD 2D & 3D',
-        cap3Item2: 'نمذجة ذكية للمواسير والمعدات',
-        cap3Item3: 'استخراج آلي للرسومات الإيزومترية',
-        cap3Item4: 'تقارير BOM والمخرجات الهندسية',
-        projEyebrow: 'مختارات من الأعمال',
-        projTitle: 'معرض المشاريع الهندسية',
-        projDesc: 'اضغط على أي مشروع لعرض التفاصيل الكاملة أو اطلب مشروعاً مشابهاً مباشرة.',
-        viewDetails: 'التفاصيل ←',
-        orderSimilar: 'اطلب مشروع مشابه',
-        contactEyebrow: 'تواصل معي',
-        contactTitle: 'لنتناقش في مشروعك القادم',
-        contactDesc: 'متاح للإشراف على أعمال المواسير الصناعية، نمذجة Plant 3D، تحويل Point Cloud، رسومات الإيزومتريك، والمشاريع الهندسية المستقلة.',
-        contactPhoneLabel: 'الموبايل / واتساب',
-        contactEmailLabel: 'البريد الإلكتروني',
-        contactLinkedinLabel: 'حساب لينكدإن',
-        footerText: 'صالح السيد خطاب — مشرف أعمال مواسير ورسام هندسي أول. جميع الحقوق محفوظة.',
-        orderEyebrow: 'طلب خدمة هندسية',
-        orderTitle: 'اطلب مشروع جديد',
-        orderSub: 'املأ البيانات وسيتم إرسال طلب مشروعك مباشرة عبر واتساب.',
-        labelName: 'الاسم / الشركة',
-        labelService: 'نوع الخدمة أو المشروع المطلوب',
-        labelDetails: 'تفاصيل المشروع',
-        sendOrderBtn: 'إرسال الطلب عبر واتساب'
-      }
+    const DEFAULT_PROJECTS = [
+ {
+  "id": "cw6",
+  "titleEn": "Cooling Water Unit 6",
+  "titleAr": "وحدة مياه التبريد رقم 6",
+  "software": "AutoCAD Plant 3D",
+  "descEn": "3D piping modeling and documentation for a cooling water system.",
+  "descAr": "نمذجة وتوثيق مواسير ثلاثي الأبعاد لمنظومة مياه التبريد.",
+  "images": [
+   "images/cw6-1.jpg",
+   "images/cw6-2.jpg",
+   "images/cw6-3.jpg",
+   "images/cw6-4.jpg",
+   "images/cw6-5.jpg",
+   "images/cw6-6.jpg",
+   "images/cw6-7.jpg",
+   "images/cw6-8.jpg",
+   "images/cw6-9.jpg"
+  ]
+ },
+ {
+  "id": "granulator",
+  "titleEn": "Granulator",
+  "titleAr": "ماكينة التحبيب (Granulator)",
+  "software": "AutoCAD 3D / Plant 3D",
+  "descEn": "3D equipment modeling integrated with Plant 3D piping.",
+  "descAr": "نمذجة المعدة ثلاثياً وربطها بشبكة المواسير في Plant 3D.",
+  "images": [
+   "images/granulator-1.jpg",
+   "images/granulator-2.jpg",
+   "images/granulator-3.jpg",
+   "images/granulator-4.jpg",
+   "images/granulator-5.jpg",
+   "images/granulator-6.jpg",
+   "images/granulator-7.jpg",
+   "images/granulator-8.jpg",
+   "images/granulator-9.jpg",
+   "images/granulator-10.jpg"
+  ]
+ },
+ {
+  "id": "sulfur-gun",
+  "titleEn": "Sulfur Gun Assembly",
+  "titleAr": "تجميعة مسدس الكبريت",
+  "software": "AutoCAD 3D / Plant 3D",
+  "descEn": "Detailed 3D modeling and assembly of a sulfur gun.",
+  "descAr": "نمذجة وتجميع تفصيلي ثلاثي الأبعاد لمسدس الكبريت.",
+  "images": [
+   "images/sulfur-gun-1.jpg",
+   "images/sulfur-gun-2.jpg",
+   "images/sulfur-gun-3.jpg",
+   "images/sulfur-gun-4.jpg",
+   "images/sulfur-gun-5.jpg",
+   "images/sulfur-gun-6.jpg",
+   "images/sulfur-gun-7.jpg",
+   "images/sulfur-gun-8.jpg"
+  ]
+ },
+ {
+  "id": "point-cloud",
+  "titleEn": "Industrial Point Cloud Project",
+  "titleAr": "مشروع السحابة النقطية (Point Cloud)",
+  "software": "ReCap Pro / Plant 3D / Navisworks",
+  "descEn": "3D modeling of an existing facility from laser scan data, with isometrics and clash detection.",
+  "descAr": "نمذجة منشأة قائمة من بيانات المسح الليزري مع الأيزومترك وكشف التعارضات.",
+  "images": [
+   "images/point-cloud-1.jpg",
+   "images/point-cloud-2.jpg",
+   "images/point-cloud-3.jpg",
+   "images/point-cloud-4.jpg",
+   "images/point-cloud-5.jpg",
+   "images/point-cloud-6.jpg",
+   "images/point-cloud-7.jpg",
+   "images/point-cloud-8.jpg",
+   "images/point-cloud-9.jpg",
+   "images/point-cloud-10.jpg"
+  ]
+ },
+ {
+  "id": "compressed-air",
+  "titleEn": "Compressed Air System",
+  "titleAr": "منظومة الهواء المضغوط",
+  "software": "AutoCAD Plant 3D",
+  "descEn": "Piping modeling, isometrics and documentation.",
+  "descAr": "نمذجة المواسير ورسومات الأيزومترك والتوثيق.",
+  "images": [
+   "images/compressed-air-1.jpg",
+   "images/compressed-air-2.jpg",
+   "images/compressed-air-3.jpg",
+   "images/compressed-air-4.jpg",
+   "images/compressed-air-5.jpg",
+   "images/compressed-air-6.jpg"
+  ]
+ },
+ {
+  "id": "mru",
+  "titleEn": "Methanol Recovery Unit (MRU)",
+  "titleAr": "وحدة استرجاع الميثانول (MRU)",
+  "software": "AutoCAD Plant 3D",
+  "descEn": "Piping modeling, isometrics, equipment layout and BOQ reports.",
+  "descAr": "نمذجة المواسير والأيزومترك وتوزيع المعدات وتقارير الكميات.",
+  "images": [
+   "images/mru-1.jpg",
+   "images/mru-2.jpg",
+   "images/mru-3.jpg",
+   "images/mru-4.jpg",
+   "images/mru-5.jpg",
+   "images/mru-6.jpg",
+   "images/mru-7.jpg",
+   "images/mru-8.jpg",
+   "images/mru-9.jpg"
+  ]
+ },
+ {
+  "id": "cad",
+  "titleEn": "CAD 2D/3D Modeling",
+  "titleAr": "رسم ونمذجة AutoCAD 2D/3D",
+  "software": "AutoCAD",
+  "descEn": "Industrial components and technical drawings.",
+  "descAr": "قطع صناعية ورسومات فنية.",
+  "images": [
+   "images/cad-1.jpg",
+   "images/cad-2.jpg",
+   "images/cad-3.jpg",
+   "images/cad-4.jpg",
+   "images/cad-5.jpg",
+   "images/cad-6.jpg",
+   "images/cad-7.jpg",
+   "images/cad-8.jpg"
+  ]
+ }
+];
+
+    const DEFAULT_SETTINGS = { whatsapp: '201225818608', email: 'oribahsteel@gmail.com', adminEmail: 'admin@saleh.com', adminPass: 'b92d9d5abe498561a579752aceb6e2545fdda655cff2df726d1afd3c407f5d84' };
+    const TRANSLATIONS = {
+      en: { brandName: 'SALEH KHATTAB', navAbout: 'About', navCapabilities: 'Capabilities', navProjects: 'Projects', navContact: 'Contact', buyProjectBtn: 'Order Project', viewProjectsBtn: 'View Projects', whatsappBtn: 'WhatsApp', floatWaText: 'WhatsApp', heroTitle: 'SALEH EL-SAYED <span>KHATTAB</span>', heroSubtitle: 'Piping Supervisor & Senior Piping Draftsman', heroDesc: 'Over 25 years of hands-on industrial piping field experience across power plants, refineries, fertilizer complexes, steel plants, and battery facilities.', heroBadgeTitle: 'Field to Digital Twin', heroBadgeSub: 'As-Built & Scan-Based 3D Modeling', aboutEyebrow: 'Professional Profile', aboutTitle: 'Experience Built on Industrial Precision', aboutDesc: 'Combining deep site supervision knowledge with advanced CAD and Plant 3D workflows.', statYearsUnit: 'Years', stat1: 'Industrial Piping Field Experience', stat2: '2D / 3D Drafting & Shop Drawings', stat3: 'Intelligent Piping & Equipment Modeling', stat4: 'Point Cloud Review & Clash Detection', capEyebrow: 'Core Capabilities', capTitle: 'Technical Skills & Engineering Deliverables', capDesc: 'End-to-end piping drafting and 3D coordination.', cap1Title: 'Piping Drafting', cap1Item1: 'P&ID to Isometric Drawings', cap1Item2: 'Layout to Isometric Conversion', cap1Item3: 'Spool & Shop Drawings', cap1Item4: 'As-Built Site Drawings', cap1Item5: 'MTO & BOQ Extraction', cap2Title: 'Point Cloud & Coordination', cap2Item1: 'Point Cloud Review & Measurements', cap2Item2: 'Scan-Based 3D Piping Modeling', cap2Item3: 'Navisworks Clash Detection', cap2Item4: 'Existing Site Tie-In Verification', cap3Title: 'CAD & Plant 3D', cap3Item1: 'AutoCAD 2D & 3D Modeling', cap3Item2: 'Intelligent Piping & Equipment Modeling', cap3Item3: 'Automated Isometric Extraction', cap3Item4: 'BOM & Engineering Reports', projEyebrow: 'Selected Projects', projTitle: 'Industrial Piping Portfolio', projDesc: 'Centered project preview with a button to open all project photos.', detailsBtn: 'Details', allPhotosBtn: 'All Photos', viewAllPhotosBtn: 'Show All Project Photos', galleryEyebrow: 'Complete Project Gallery', contactEyebrow: 'Get In Touch', contactTitle: "Let's Discuss Your Next Piping Project", contactDesc: 'Available for supervision, Plant 3D modeling, Point Cloud conversion, and freelance engineering.', contactPhoneLabel: 'Phone / WhatsApp', contactEmailLabel: 'Email Address', contactLinkedinLabel: 'LinkedIn Profile', footerText: 'Saleh El-Sayed Khattab — All rights reserved.', orderEyebrow: 'Request Engineering Service', orderTitle: 'Order a Project', labelName: 'Your Name / Company', labelService: 'Service / Project', labelDetails: 'Project Details', sendOrderBtn: 'Send Request via WhatsApp' },
+      ar: { brandName: 'صالح خطاب', navAbout: 'نبذة عني', navCapabilities: 'المهارات', navProjects: 'المشاريع', navContact: 'التواصل', buyProjectBtn: 'اطلب مشروع', viewProjectsBtn: 'استعرض المشاريع', whatsappBtn: 'واتساب', floatWaText: 'واتساب', heroTitle: 'صالح السيد <span>خطاب</span>', heroSubtitle: 'مشرف أعمال مواسير ورسام هندسي أول', heroDesc: 'خبرة عملية تزيد عن 25 عاماً في أعمال المواسير الصناعية داخل محطات الكهرباء، مصافي البترول، مصانع الأسمدة، الحديد والصلب، ومصانع البطاريات.', heroBadgeTitle: 'من الواقع إلى الموديل الرقمي', heroBadgeSub: 'رسومات As-Built ونمذجة 3D من المسح الليزري', aboutEyebrow: 'الملف المهني', aboutTitle: 'خبرة مبنية على الدقة الهندسية الصناعية', aboutDesc: 'دمج الإشراف الميداني العميق مع AutoCAD وPlant 3D لتقديم مخططات دقيقة.', statYearsUnit: 'سنة', stat1: 'خبرة ميدانية في المواسير الصناعية', stat2: 'رسم هندسي 2D / 3D ورسومات تنفيذية', stat3: 'نمذجة ذكية للمواسير والمعدات', stat4: 'مراجعة Point Cloud وكشف التعارضات', capEyebrow: 'المهارات الأساسية', capTitle: 'القدرات الفنية والمخرجات الهندسية', capDesc: 'خدمات متكاملة من الرسم الهندسي والتنسيق ثلاثي الأبعاد.', cap1Title: 'رسومات المواسير', cap1Item1: 'تحويل P&ID إلى رسومات Isometric', cap1Item2: 'تحويل Layout إلى Isometric', cap1Item3: 'رسومات Spool و Shop Drawings', cap1Item4: 'رسومات As-Built مطابقة للواقع', cap1Item5: 'حصر الكميات MTO و BOQ', cap2Title: 'Point Cloud والتنسيق', cap2Item1: 'مراجعة وقياس بيانات Point Cloud', cap2Item2: 'نمذجة 3D مبنية على المسح الليزري', cap2Item3: 'كشف التعارضات عبر Navisworks', cap2Item4: 'التحقق من نقاط الربط القائمة', cap3Title: 'CAD و Plant 3D', cap3Item1: 'نمذجة ورسم AutoCAD 2D & 3D', cap3Item2: 'نمذجة ذكية للمواسير والمعدات', cap3Item3: 'استخراج آلي للرسومات الإيزومترية', cap3Item4: 'تقارير BOM والمخرجات الهندسية', projEyebrow: 'مختارات من الأعمال', projTitle: 'معرض المشاريع الهندسية', projDesc: 'معاينة في المنتصف مع زر لفتح كل صور المشروع.', detailsBtn: 'التفاصيل', allPhotosBtn: 'كل الصور', viewAllPhotosBtn: 'عرض كل صور المشروع', galleryEyebrow: 'معرض صور المشروع الكامل', contactEyebrow: 'تواصل معي', contactTitle: 'لنتناقش في مشروعك القادم', contactDesc: 'متاح للإشراف الميداني، نمذجة Plant 3D، تحويل Point Cloud، والمشاريع الهندسية.', contactPhoneLabel: 'الموبايل / واتساب', contactEmailLabel: 'البريد الإلكتروني', contactLinkedinLabel: 'حساب لينكدإن', footerText: 'صالح السيد خطاب — جميع الحقوق محفوظة.', orderEyebrow: 'طلب خدمة هندسية', orderTitle: 'اطلب مشروع جديد', labelName: 'الاسم / الشركة', labelService: 'الخدمة / المشروع', labelDetails: 'تفاصيل المشروع', sendOrderBtn: 'إرسال الطلب عبر واتساب' }
     };
 
-    const projects = [
-      {
-        titleEn: 'Cooling Water Unit 6',
-        titleAr: 'وحدة مياه التبريد رقم 6 (Cooling Water Unit 6)',
-        software: 'AutoCAD Plant 3D',
-        image: 'https://placehold.co/800x500/131c31/3b82f6?text=Cooling+Water+Unit+6',
-        descEn: 'Complete intelligent 3D piping modeling and routing for Cooling Water Unit 6 using AutoCAD Plant 3D, prepared for coordination and isometric extraction.',
-        descAr: 'نمذجة ثلاثية الأبعاد ذكية متكاملة لمسارات مواسير وحدة مياه التبريد رقم 6 باستخدام AutoCAD Plant 3D جاهزة للتنسيق واستخراج الإيزومتريك.'
-      },
-      {
-        titleEn: 'Industrial Point Cloud Project',
-        titleAr: 'مشروع المسح الليزري (Industrial Point Cloud)',
-        software: 'ReCap Pro / Plant 3D / Navisworks',
-        image: 'https://placehold.co/800x500/131c31/f59e0b?text=Industrial+Point+Cloud+Project',
-        descEn: 'Point Cloud review, accurate site measurements, scan-based 3D modeling, and Navisworks clash detection to align new piping with existing structures.',
-        descAr: 'مراجعة بيانات Point Cloud وأخذ القياسات الدقيقة وتحويلها لموديل 3D مع كشف التعارضات عبر Navisworks.'
-      },
-      {
-        titleEn: 'Granulator',
-        titleAr: 'وحدة التحبيب (Granulator)',
-        software: 'AutoCAD 3D / Plant 3D Integration',
-        image: 'https://placehold.co/800x500/131c31/3b82f6?text=Granulator+3D+Model',
-        descEn: 'Detailed 3D equipment modeling of the Granulator unit integrated into the Plant 3D environment for accurate nozzle tie-ins and piping layout.',
-        descAr: 'نمذجة 3D تفصيلية لمعدة Granulator ودمجها داخل بيئة Plant 3D لضبط نقاط الربط وتخطيط المواسير بدقة.'
-      },
-      {
-        titleEn: 'Sulfur Gun Assembly',
-        titleAr: 'تجميع مسدس الكبريت (Sulfur Gun Assembly)',
-        software: 'Mechanical 3D Modeling',
-        image: 'https://placehold.co/800x500/131c31/f59e0b?text=Sulfur+Gun+Assembly',
-        descEn: 'Precision mechanical 3D assembly modeling for the Sulfur Gun unit, supporting fabrication verification and maintenance reference.',
-        descAr: 'نمذجة ميكانيكية ثلاثية الأبعاد عالية الدقة لتجميع Sulfur Gun لدعم مراجعة التصنيع وأعمال الصيانة.'
-      },
-      {
-        titleEn: 'Compressed Air System',
-        titleAr: 'نظام الهواء المضغوط (Compressed Air System)',
-        software: 'Plant 3D / Isometrics / BOM',
-        image: 'https://placehold.co/800x500/131c31/3b82f6?text=Compressed+Air+System',
-        descEn: 'Full 3D modeling of the compressed air piping network including automated isometric drawings and complete Bill of Materials (BOM) generation.',
-        descAr: 'نمذجة 3D كاملة لشبكة الهواء المضغوط شاملة الرسومات الإيزومترية الآلية وجداول حصر المواد (BOM).'
-      },
-      {
-        titleEn: 'Methanol Recovery Unit (MRU)',
-        titleAr: 'وحدة استخلاص الميثانول (MRU)',
-        software: 'Plant 3D / Equipment Layout / BOQ',
-        image: 'https://placehold.co/800x500/131c31/f59e0b?text=Methanol+Recovery+Unit+(MRU)',
-        descEn: 'Equipment layout, intelligent piping design, and BOQ extraction for the Methanol Recovery Unit (MRU) ensuring optimal space utilization.',
-        descAr: 'تخطيط المعدات وتصميم المواسير الذكي واستخراج جداول الكميات BOQ لوحدة استخلاص الميثانول (MRU).'
-      },
-      {
-        titleEn: 'CAD 2D/3D Modeling',
-        titleAr: 'النمذجة والرسومات التنفيذية (CAD 2D/3D)',
-        software: 'Manual Engineering & Spool Drawings',
-        image: 'https://placehold.co/800x500/131c31/3b82f6?text=CAD+2D/3D+Spool+Drawings',
-        descEn: 'Traditional and advanced AutoCAD 2D/3D drafting, manual engineering layouts, fabrication spool drawings, and accurate as-built documentation.',
-        descAr: 'رسومات هندسية 2D/3D احترافية، مخططات يدوية، لوحات تصنيع Spool Drawings ورسومات As-Built دقيقة.'
-      }
-    ];
+    let projects = JSON.parse(localStorage.getItem('saleh_projects_v3')) || DEFAULT_PROJECTS;
+    let settings = JSON.parse(localStorage.getItem('saleh_settings_v3')) || DEFAULT_SETTINGS;
+    let currentLang = localStorage.getItem('saleh_lang') || 'en';
+    let currentTheme = localStorage.getItem('saleh_theme') || 'dark';
+    let isAdminLoggedIn = sessionStorage.getItem('saleh_admin_auth') === '1';
+    let activeProjectId = null, activePhotoIdx = 0, logoClicks = 0;
 
-    let currentLang = localStorage.getItem('lang') || 'en';
-    let currentTheme = localStorage.getItem('theme') || 'dark';
-
-    const htmlEl = document.documentElement;
-    const langToggle = document.getElementById('langToggle');
-    const themeToggle = document.getElementById('themeToggle');
-    const projectsGrid = document.getElementById('projectsGrid');
-
-    // Mobile Menu
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-
-    // Year
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Theme
-    function applyTheme(theme) {
-      currentTheme = theme;
-      htmlEl.setAttribute('data-theme', theme);
-      themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
-      localStorage.setItem('theme', theme);
+    async function sha(t) {
+      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+      return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
     }
 
-    themeToggle.addEventListener('click', () => {
-      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-    });
+    function saveAll() {
+      localStorage.setItem('saleh_projects_v3', JSON.stringify(projects));
+      localStorage.setItem('saleh_settings_v3', JSON.stringify(settings));
+    }
 
-    // Language
-    function applyLanguage(lang) {
-      currentLang = lang;
-      htmlEl.lang = lang;
-      htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      langToggle.textContent = lang === 'en' ? 'AR' : 'EN';
-      localStorage.setItem('lang', lang);
+    function applySettingsToLinks() {
+      const wa = `https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`;
+      ['heroWaLink', 'contactWaLink', 'floatWaLink'].forEach(id => { const el = document.getElementById(id); if (el) el.href = wa; });
+      document.getElementById('phoneLink').href = `tel:+${settings.whatsapp.replace(/\D/g, '')}`;
+      document.getElementById('displayPhone').textContent = `+${settings.whatsapp}`;
+      document.getElementById('emailLink').href = `mailto:${settings.email}`;
+      document.getElementById('displayEmail').textContent = settings.email;
+    }
 
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[lang][key]) el.textContent = translations[lang][key];
-      });
+    function applyTheme(t) {
+      currentTheme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeToggle').textContent = t === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('saleh_theme', t);
+    }
 
-      document.querySelectorAll('[data-i18n-html]').forEach(el => {
-        const key = el.getAttribute('data-i18n-html');
-        if (translations[lang][key]) el.innerHTML = translations[lang][key];
-      });
-
+    function applyLanguage(l) {
+      currentLang = l;
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = l === 'en' ? 'AR' : 'EN';
+      localStorage.setItem('saleh_lang', l);
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (TRANSLATIONS[l][k]) el.textContent = TRANSLATIONS[l][k]; });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.getAttribute('data-i18n-html'); if (TRANSLATIONS[l][k]) el.innerHTML = TRANSLATIONS[l][k]; });
       renderProjects();
+      renderAdminArchive();
     }
 
-    langToggle.addEventListener('click', () => {
-      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
-    });
-
-    // Render Projects
     function renderProjects() {
-      projectsGrid.innerHTML = '';
-      projects.forEach((p, index) => {
-        const title = currentLang === 'ar' ? p.titleAr : p.titleEn;
-        const desc = currentLang === 'ar' ? p.descAr : p.descEn;
+      const grid = document.getElementById('projectsGrid');
+      const t = TRANSLATIONS[currentLang];
+      grid.innerHTML = '';
+      projects.forEach(p => {
+        const title = currentLang === 'ar' ? (p.titleAr || p.titleEn) : p.titleEn;
+        const desc = currentLang === 'ar' ? (p.descAr || p.descEn) : p.descEn;
+        const imgs = p.images && p.images.length ? p.images : ['https://placehold.co/800x500/131c31/f59e0b?text=Project'];
         const card = document.createElement('div');
         card.className = 'project-card';
         card.innerHTML = `
-          <div class="project-thumb" onclick="openProjectModal(${index})">
-            <img src="${p.image}" alt="${title}" loading="lazy" />
+          <div class="project-thumb" onclick="openAllPhotosModal('${p.id}')">
+            <img src="${imgs[0]}" alt="${title}" loading="lazy" onerror="this.src='https://placehold.co/800x500/131c31/f59e0b?text=Project'" />
             <span class="project-tag">${p.software.split('/')[0].trim()}</span>
+            <span class="project-count">${imgs.length} 📷</span>
           </div>
           <div class="project-info">
-            <div>
-              <h3 onclick="openProjectModal(${index})">${title}</h3>
-              <p>${desc}</p>
-            </div>
+            <div><h3 onclick="openProjectModal('${p.id}')">${title}</h3><p>${desc}</p></div>
             <div class="project-actions">
-              <button class="project-link" onclick="openProjectModal(${index})">${translations[currentLang].viewDetails}</button>
-              <button class="btn btn-primary btn-sm" onclick="openOrderModal('${p.titleEn}')">${translations[currentLang].orderSimilar}</button>
+              <button class="btn btn-outline btn-sm" onclick="openProjectModal('${p.id}')">${t.detailsBtn}</button>
+              <button class="btn btn-outline btn-sm all-btn" onclick="openAllPhotosModal('${p.id}')">${t.allPhotosBtn} (${imgs.length})</button>
+              <button class="btn btn-primary btn-sm" onclick="openOrderModal('${p.titleEn}')">${t.buyProjectBtn}</button>
             </div>
-          </div>
-        `;
-        projectsGrid.appendChild(card);
+          </div>`;
+        grid.appendChild(card);
       });
     }
 
-    // Project Modal
-    const projectModal = document.getElementById('projectModal');
-    const modalImg = document.getElementById('modalImg');
-    const modalSoftware = document.getElementById('modalSoftware');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalOrderBtn = document.getElementById('modalOrderBtn');
+    function renderAdminArchive() {
+      const sec = document.getElementById('adminArchiveSection');
+      const list = document.getElementById('adminArchiveList');
+      sec.classList.toggle('visible', isAdminLoggedIn);
+      if (!isAdminLoggedIn) { list.innerHTML = ''; return; }
 
-    function openProjectModal(index) {
-      const p = projects[index];
-      modalImg.src = p.image;
-      modalImg.alt = currentLang === 'ar' ? p.titleAr : p.titleEn;
-      modalSoftware.textContent = p.software;
-      modalTitle.textContent = currentLang === 'ar' ? p.titleAr : p.titleEn;
-      modalDesc.textContent = currentLang === 'ar' ? p.descAr : p.descEn;
-      modalOrderBtn.onclick = () => {
-        projectModal.classList.remove('active');
-        openOrderModal(p.titleEn);
-      };
-      projectModal.classList.add('active');
+      list.innerHTML = '';
+      projects.forEach(p => {
+        const title = currentLang === 'ar' ? (p.titleAr || p.titleEn) : p.titleEn;
+        const desc = currentLang === 'ar' ? (p.descAr || p.descEn) : p.descEn;
+        const imgs = p.images || [];
+        const card = document.createElement('div');
+        card.className = 'archive-card';
+        card.innerHTML = `
+          <div class="archive-head">
+            <div><strong>${title}</strong> <span style="color:var(--accent); font-size:0.84rem;">(${p.software})</span></div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="openAllPhotosModal('${p.id}')">Gallery (${imgs.length})</button>
+              <button class="btn btn-primary btn-sm" onclick="editProject('${p.id}')">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}')">Delete</button>
+            </div>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.92rem;">${desc}</p>
+          <div class="archive-photos">
+            ${imgs.map((src, i) => `<img src="${src}" alt="${title} ${i+1}" onclick="openAllPhotosModal('${p.id}')" onerror="this.src='https://placehold.co/600x450/131c31/f59e0b?text=Photo+${i+1}'" />`).join('')}
+          </div>`;
+        list.appendChild(card);
+      });
+    }
+
+    function openProjectModal(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      activeProjectId = id; activePhotoIdx = 0;
+      document.getElementById('modalSoftware').textContent = p.software;
+      document.getElementById('modalTitle').textContent = currentLang === 'ar' ? (p.titleAr || p.titleEn) : p.titleEn;
+      document.getElementById('modalDesc').textContent = currentLang === 'ar' ? (p.descAr || p.descEn) : p.descEn;
+      document.getElementById('viewAllPhotosBtn').onclick = () => openAllPhotosModal(p.id);
+      document.getElementById('modalOrderBtn').onclick = () => { closeModals(); openOrderModal(p.titleEn); };
+      renderModalGallery();
+      document.getElementById('projectModal').classList.add('active');
       document.body.style.overflow = 'hidden';
     }
 
-    // Order Modal
-    const orderModal = document.getElementById('orderModal');
-    const serviceSelect = document.getElementById('serviceType');
-    const orderForm = document.getElementById('orderForm');
+    function renderModalGallery() {
+      const p = projects.find(x => x.id === activeProjectId);
+      if (!p) return;
+      const imgs = p.images && p.images.length ? p.images : ['https://placehold.co/800x500/131c31/f59e0b?text=Project'];
+      activePhotoIdx = (activePhotoIdx + imgs.length) % imgs.length;
+      const mainImg = document.getElementById('modalMainImg');
+      mainImg.src = imgs[activePhotoIdx];
+      mainImg.onerror = () => { mainImg.src = 'https://placehold.co/800x500/131c31/f59e0b?text=Project'; };
+      const thumbs = document.getElementById('modalThumbs');
+      thumbs.innerHTML = '';
+      imgs.forEach((src, i) => {
+        const btn = document.createElement('button');
+        btn.className = `thumb-btn ${i === activePhotoIdx ? 'active' : ''}`;
+        btn.innerHTML = `<img src="${src}" alt="thumb ${i+1}" onerror="this.src='https://placehold.co/200x140/131c31/f59e0b?text=Img'" />`;
+        btn.onclick = () => { activePhotoIdx = i; renderModalGallery(); };
+        thumbs.appendChild(btn);
+      });
+    }
 
-    function openOrderModal(preselectedProject = '') {
-      if (preselectedProject) {
-        const exists = Array.from(serviceSelect.options).some(opt => opt.value === preselectedProject);
-        if (!exists) {
-          const opt = document.createElement('option');
-          opt.value = preselectedProject;
-          opt.textContent = preselectedProject;
-          serviceSelect.appendChild(opt);
+    function stepPhoto(d) { activePhotoIdx += d; renderModalGallery(); }
+
+    function openAllPhotosModal(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      activeProjectId = id;
+      document.getElementById('allPhotosTitle').textContent = currentLang === 'ar' ? (p.titleAr || p.titleEn) : p.titleEn;
+      const grid = document.getElementById('allPhotosGrid');
+      grid.innerHTML = '';
+      (p.images || []).forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src; img.alt = `Photo ${i+1}`;
+        img.onerror = () => { img.src = 'https://placehold.co/600x450/131c31/f59e0b?text=Photo'; };
+        img.onclick = () => { closeAllPhotosModal(); openProjectModal(p.id); activePhotoIdx = i; renderModalGallery(); };
+        grid.appendChild(img);
+      });
+      document.getElementById('allPhotosModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAllPhotosModal() {
+      document.getElementById('allPhotosModal').classList.remove('active');
+      if (!document.getElementById('projectModal').classList.contains('active')) document.body.style.overflow = '';
+    }
+
+    function openOrderModal(preselected = '') {
+      const sel = document.getElementById('serviceType');
+      if (preselected) {
+        if (!Array.from(sel.options).some(o => o.value === preselected)) {
+          const opt = document.createElement('option'); opt.value = preselected; opt.textContent = preselected; sel.appendChild(opt);
         }
-        serviceSelect.value = preselectedProject;
+        sel.value = preselected;
       }
-      orderModal.classList.add('active');
+      document.getElementById('orderModal').classList.add('active');
       document.body.style.overflow = 'hidden';
     }
 
-    function closeAllModals() {
-      projectModal.classList.remove('active');
-      orderModal.classList.remove('active');
+    function closeModals() {
+      ['projectModal', 'allPhotosModal', 'orderModal', 'adminModal'].forEach(id => document.getElementById(id).classList.remove('active'));
       document.body.style.overflow = '';
     }
 
-    document.getElementById('modalClose').addEventListener('click', closeAllModals);
-    document.getElementById('orderModalClose').addEventListener('click', closeAllModals);
-    projectModal.addEventListener('click', e => { if (e.target === projectModal) closeAllModals(); });
-    orderModal.addEventListener('click', e => { if (e.target === orderModal) closeAllModals(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
+    function openAdminModal() {
+      document.getElementById('adminLoginView').style.display = isAdminLoggedIn ? 'none' : 'block';
+      document.getElementById('adminPanelView').style.display = isAdminLoggedIn ? 'block' : 'none';
+      if (isAdminLoggedIn) { document.getElementById('cfgWhatsapp').value = settings.whatsapp; document.getElementById('cfgEmail').value = settings.email; }
+      document.getElementById('adminModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
 
-    // Submit Order -> WhatsApp
-    orderForm.addEventListener('submit', e => {
+    document.getElementById('adminLoginForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const name = document.getElementById('clientName').value.trim();
-      const service = serviceSelect.value;
-      const details = document.getElementById('projectDetails').value.trim();
-      const message = currentLang === 'ar'
-        ? `مرحباً م. صالح، أرغب في طلب مشروع جديد:\n• الاسم/الشركة: ${name}\n• الخدمة/المشروع: ${service}\n• التفاصيل: ${details}`
-        : `Hello Eng. Saleh, I would like to request a project:\n• Name/Company: ${name}\n• Service/Project: ${service}\n• Details: ${details}`;
-      const url = `https://wa.me/201225818608?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank', 'noopener');
-      closeAllModals();
-      orderForm.reset();
+      const email = document.getElementById('adminEmailInput').value.trim();
+      const pass = document.getElementById('adminPassInput').value;
+      if (email === settings.adminEmail && await sha(pass) === settings.adminPass) {
+        isAdminLoggedIn = true; sessionStorage.setItem('saleh_admin_auth', '1');
+        closeModals(); renderAdminArchive();
+        document.getElementById('adminArchiveSection').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        document.getElementById('adminLoginMsg').textContent = 'Invalid credentials.';
+      }
     });
 
-    // Init
-    applyTheme(currentTheme);
-    applyLanguage(currentLang);
+    function logoutAdmin() {
+      isAdminLoggedIn = false; sessionStorage.removeItem('saleh_admin_auth');
+      renderAdminArchive(); closeModals();
+    }
+
+    let formImages = [], editingId = null;
+    const $ = id => document.getElementById(id);
+
+    function fixLink(u) {
+      u = u.trim();
+      try {
+        const x = new URL(u);
+        const inner = x.searchParams.get('imgurl');
+        if (inner) return inner;
+        const drive = x.hostname === 'drive.google.com' && (u.match(/\/d\/([\w-]+)/) || [])[1] || (x.hostname === 'drive.google.com' && x.searchParams.get('id'));
+        if (drive) return `https://drive.google.com/thumbnail?id=${drive}&sz=w1600`;
+        if (x.hostname === 'github.com') return u.replace('/blob/', '/raw/');
+        if (x.hostname.endsWith('dropbox.com')) { x.searchParams.set('raw', '1'); return x.href; }
+      } catch {}
+      return u;
+    }
+
+    function drawPreview() {
+      const box = $('formPreview');
+      box.innerHTML = '';
+      formImages.forEach((src, i) => {
+        const item = document.createElement('div');
+        const img = document.createElement('img');
+        img.src = src; img.title = 'Set as main';
+        img.onclick = () => { formImages.unshift(...formImages.splice(i, 1)); drawPreview(); };
+        const del = document.createElement('button');
+        del.type = 'button'; del.textContent = '×';
+        del.onclick = () => { formImages.splice(i, 1); drawPreview(); };
+        item.append(img, del); box.appendChild(item);
+      });
+    }
+
+    async function addLinks() {
+      const links = $('newImages').value.split(/\n|,(?=\s*(?:https?:|images\/))/).map(fixLink).filter(Boolean);
+      $('newImages').value = '';
+      $('imgMsg').textContent = links.length ? 'Loading…' : '';
+      let bad = 0;
+      for (const u of links) {
+        const ok = await new Promise(r => { const t = new Image(); t.referrerPolicy = 'no-referrer'; t.onload = () => r(true); t.onerror = () => r(false); t.src = u; });
+        if (ok) formImages.push(u); else { bad++; $('newImages').value += u + '\n'; }
+      }
+      drawPreview();
+      $('imgMsg').textContent = bad ? 'This link is not a direct image. Right-click the picture and choose "Copy image address".' : '';
+      return !bad;
+    }
+    $('addLinksBtn').onclick = addLinks;
+
+    $('fileInput').onchange = async e => {
+      for (const f of e.target.files) {
+        try {
+          const bmp = await createImageBitmap(f);
+          const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+          const c = document.createElement('canvas');
+          c.width = bmp.width * k; c.height = bmp.height * k;
+          const g = c.getContext('2d');
+          g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+          g.drawImage(bmp, 0, 0, c.width, c.height);
+          formImages.push(c.toDataURL('image/jpeg', 0.75));
+        } catch { $('imgMsg').textContent = `Could not read ${f.name}`; }
+      }
+      e.target.value = '';
+      drawPreview();
+    };
+
+    function resetProjectForm() {
+      editingId = null; formImages = [];
+      $('addProjectForm').reset(); drawPreview();
+      $('imgMsg').textContent = '';
+      $('saveProjectBtn').textContent = 'Add Project';
+      $('cancelEditBtn').hidden = true;
+    }
+
+    function editProject(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      resetProjectForm();
+      editingId = id; formImages = [...(p.images || [])]; drawPreview();
+      $('newTitleEn').value = p.titleEn; $('newTitleAr').value = p.titleAr || '';
+      $('newSoftware').value = p.software;
+      $('newDesc').value = p.descEn || ''; $('newDescAr').value = p.descAr || '';
+      $('saveProjectBtn').textContent = 'Save changes';
+      $('cancelEditBtn').hidden = false;
+      openAdminModal();
+    }
+
+    $('addProjectForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!await addLinks()) return;
+      if (!formImages.length) { $('imgMsg').textContent = 'Add at least one image.'; return; }
+      const item = {
+        id: editingId || 'proj-' + Date.now(),
+        titleEn: $('newTitleEn').value.trim(),
+        titleAr: $('newTitleAr').value.trim(),
+        software: $('newSoftware').value.trim(),
+        descEn: $('newDesc').value.trim(),
+        descAr: $('newDescAr').value.trim() || $('newDesc').value.trim(),
+        images: [...formImages]
+      };
+      const old = projects;
+      projects = editingId ? old.map(p => p.id === editingId ? item : p) : [item, ...old];
+      try { saveAll(); } catch { projects = old; $('imgMsg').textContent = 'Browser storage is full. Use fewer uploaded photos or use links.'; return; }
+      renderProjects(); renderAdminArchive(); resetProjectForm(); closeModals();
+    });
+
+    function deleteProject(id) {
+      projects = projects.filter(p => p.id !== id);
+      saveAll(); renderProjects(); renderAdminArchive();
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      settings.whatsapp = document.getElementById('cfgWhatsapp').value.replace(/\D/g, '');
+      settings.email = document.getElementById('cfgEmail').value.trim();
+      const np = document.getElementById('cfgPass').value;
+      if (np) settings.adminPass = await sha(np);
+      saveAll(); applySettingsToLinks();
+      document.getElementById('adminSaveMsg').textContent = 'Saved.';
+    });
+
+    function resetDefaultData() {
+      projects = [...DEFAULT_PROJECTS]; settings = { ...DEFAULT_SETTINGS };
+      saveAll(); applySettingsToLinks(); renderProjects(); renderAdminArchive();
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const details = document.getElementById('projectDetails').value.trim();
+      const msg = currentLang === 'ar' ? `مرحباً م. صالح، طلب مشروع:\n• الاسم: ${name}\n• الخدمة: ${service}\n• التفاصيل: ${details}` : `Hello Eng. Saleh, Project Request:\n• Name: ${name}\n• Service: ${service}\n• Details: ${details}`;
+      window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      closeModals(); e.target.reset();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); openAdminModal(); }
+      if (e.key === 'Escape') closeModals();
+    });
+    document.getElementById('brandLogo').addEventListener('click', () => {
+      logoClicks++;
+      if (logoClicks >= 5) { logoClicks = 0; openAdminModal(); }
+      setTimeout(() => { logoClicks = 0; }, 1800);
+    });
+
+    document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+    document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+    document.getElementById('langToggle').addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'ar' : 'en'));
+    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+    document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModals(); }));
+    let touchX = 0;
+    const stage = document.getElementById('modalMainImg');
+    stage.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - touchX; if (Math.abs(d) > 40) stepPhoto(d < 0 ? 1 : -1); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    applySettingsToLinks(); applyTheme(currentTheme); applyLanguage(currentLang); renderAdminArchive();
   </script>
 </body>
 </html>
